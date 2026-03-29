@@ -21,7 +21,7 @@ let alphaFadeSpeed = 2;
 function setup() {
   //canvas
   createCanvas(windowWidth, windowHeight);
-  background(255);
+  background(0);
 
   //circleColor
   noFill();
@@ -86,9 +86,4 @@ function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
   background(255); // Resize may clear the background, fill it back with white
 }
-
-
-
-
-
 
