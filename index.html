@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anti Project</title>
+  
+  <!-- 加载 p5.js 核心库 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+
+  <style>
+    /* 清除默认边距，防止滚动条 */
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #111; /* 默认深色背景 */
+    }
+
+    /* 切换按钮的样式设计 */
+    #toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: 'Courier New', Courier, monospace;
+      cursor: pointer;
+      z-index: 1000; /* 保证按钮永远在最上层 */
+      
+      /* 玻璃拟物态风格 (Glassmorphism) */
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 8px;
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+    }
+
+    #toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    /* 当开启 'anti On' 时的独特赛博朋克发光样式 */
+    #toggle-btn.anti-on {
+      color: #00f5d4;
+      border-color: #f72585;
+      background: rgba(247, 37, 133, 0.15);
+      box-shadow: 0 0 10px rgba(247, 37, 133, 0.5), inset 0 0 10px rgba(247, 37, 133, 0.3);
+      text-shadow: 0 0 5px #00f5d4;
+    }
+    
+    #toggle-btn.anti-on:hover {
+      background: rgba(247, 37, 133, 0.3);
+      box-shadow: 0 0 15px rgba(247, 37, 133, 0.8), inset 0 0 15px rgba(247, 37, 133, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 网页右上角的切换按钮 -->
+  <button id="toggle-btn">anti Off</button>
+
+  <script>
+    // 1. 读取当前 URL 参数
+    const urlParams = new URLSearchParams(window.location.search);
+    const isAntiOn = urlParams.get('anti') === 'on';
+
+    // 2. 获取按钮并设置初始状态
+    const btn = document.getElementById('toggle-btn');
+    if (isAntiOn) {
+      btn.innerText = 'anti On';
+      btn.classList.add('anti-on');
+    } else {
+      btn.innerText = 'anti Off';
+      btn.classList.remove('anti-on');
+    }
+
+    // 3. 监听按钮点击事件
+    btn.addEventListener('click', () => {
+      // 通过跳转并携带不同的 URL 参数来刷新页面
+      // 这样的好处是天然隔离了两个 JS 的全局变量污染 (p5.js 全局模式下这点很重要)
+      if (isAntiOn) {
+        window.location.href = window.location.pathname + '?anti=off';
+      } else {
+        window.location.href = window.location.pathname + '?anti=on';
+      }
+    });
+
+    // 4. 根据当前状态动态加载对应的 JS 文件
+    const script = document.createElement('script');
+    script.src = isAntiOn ? 'newSketch.js' : 'sketch.js';
+    
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
